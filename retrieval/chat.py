@@ -8,35 +8,46 @@ sys.path.append(os.path.dirname(SCRIPT_DIR))
 from langchain.agents import create_agent
 from config import embeddings,chroma_db
 from dotenv import load_dotenv
+from ingestion.parser import documents , final_doc
+
+from langchain_community.retrievers import BM25Retriever
+from langchain_classic.retrievers import EnsembleRetriever
 
 load_dotenv(override=True)
 
 
+#used dense 
+vector_retriever = chroma_db().as_retriever(search_type="similarity", search_kwargs={"k":3})
 
-retriever = chroma_db().as_retriever(search_type="similarity", search_kwargs={"k":5})
+#used BM25 keyword searhc (sparse)
+keyword_search = BM25Retriever.from_documents(final_doc)
+keyword_search.k=3
+
 
 
 while True:
     query = str(input("ask a question: "))
+
 
     if query == 0: 
         break
     else:
             
 
-        docs = retriever.invoke(query)
-
-
-
-        context = "\\n\\n".join([doc.page_content for doc in docs])
+       
+        hybrid_search = EnsembleRetriever(retrievers=[keyword_search,vector_retriever],weights=[0.4,0.6])
         
+
+        docs = hybrid_search.invoke(query)
+        # docs = vector_retriever.invoke(query)
+        context = "\\n\\n".join([doc.page_content for doc in docs])
+
         print("-----------")
         print()
         for i,j in enumerate(context.split("\\n\\n")):
             print(f"chunk {i}:", j)
             print()
         print("-----------")
-
 
         prompt = """
        You are a helpful AI assistant.

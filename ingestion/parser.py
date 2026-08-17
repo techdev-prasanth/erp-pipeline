@@ -25,13 +25,12 @@ def documents(docs=DOCUMENT):
 
 
 
-documents = documents()
-print("Documents loaded and chunked successfully.",len(documents))
+final_doc = documents()
 
 def add_to_db(): 
     from config import chroma_db
 
-    db = chroma_db().add_documents(documents)
+    db = chroma_db().add_documents(final_doc)
     print("Documents added to the database successfully.",db)
     return db
 

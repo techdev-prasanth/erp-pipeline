@@ -18,6 +18,7 @@ dependencies = [
     "llama-index>=0.14.23",
     "pymupdf>=1.28.2",
     "pytesseract>=0.3.13",
+    "rank-bm25>=0.2.2",
     "sentence-transformers>=5.7.0",
     "tesseract>=0.1.3",
 ]
