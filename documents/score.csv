@@ -1,0 +1,4 @@
+user_input,retrieved_contexts,response,reference,context_precision,context_recall,faithfulness,answer_relevancy
+what is the college name,"['The program was organized by the respected Dignitaries of AJKKSAPTC. Dr. P. Ramesh, Principal, AJKKSAPTC.']",The college mentioned in the document is AJKKSAPTC.,AJKKSAPTC,0.9999999999,1.0,1.0,0.7525011794903806
+Who is the principal of the college?,"['Dr. P. Ramesh, Principal, AJKKSAPTC was the chief guest at the event.']",The principal of the college is Dr. P. Ramesh.,Dr. P. Ramesh,0.9999999999,1.0,1.0,0.8380553945356902
+Where was the program organized?,"['The event took place at the main auditorium of AJKKSAPTC, Salem campus.']","The program was organized at the main auditorium of AJKKSAPTC, Salem campus.","AJKKSAPTC main auditorium, Salem campus",0.9999999999,1.0,1.0,0.8865926273327365

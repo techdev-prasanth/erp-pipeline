@@ -12,10 +12,22 @@ from ingestion.parser import documents , final_doc
 
 from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
+from langchain.tools import tool
+from langchain_cohere import CohereRerank
+
+#
+from multi_query import query_generator
 
 load_dotenv(override=True)
 
 
+@tool
+def meta_data_filter():
+    """ 
+    filter the data by the meta data , use appopriate meta data
+    """
+
+    pass
 
 #hybrid search using both dense and sparse retrieval methods
 
@@ -49,22 +61,24 @@ def hybrid_search(docs=final_doc,keyword_weight=0.4,vector_weight=0.6,query=None
 while True:
     query = str(input("ask a question: "))
 
-
     if query == 0: 
         break
     else:
-        
+        print("OG query")
+        # query = query_generator(query=query)
+
+
         docs = hybrid_search(query=query)
 
-        context = "\\n\\n".join([doc.page_content for doc in docs])
+      
+        
+        #apply the coher reranker model
+        re_ranker = CohereRerank(model="rerank-english-v3.0",top_n=10)
+        ranked_docs = re_ranker.compress_documents(docs,query)
 
-        print("-----------")
-        print()
-        for i,j in enumerate(context.split("\\n\\n")):
-            print(f"chunk {i}:", j)
-            print()
-        print("-----------")
-
+        context = "\\n\\n".join([ranked_doc.page_content for ranked_doc in ranked_docs])
+        
+     
         prompt = """
        You are a helpful AI assistant.
 Answer the user query using ONLY the provided document context below.
@@ -79,20 +93,21 @@ User Query:
 {query}
         """
 
-        chat_llm = create_agent(model="groq:llama-3.3-70b-versatile",system_prompt=prompt)
+        chat_llm = create_agent(model="groq:openai/gpt-oss-120b",system_prompt=prompt)
 
         response = chat_llm.invoke({
                             "messages":[{
                                 "role":"user",
-                                "content":f""" Context: {context}  Question: {query}  """
+                                "content":f""" Context: {ranked_docs}  Question: {query}  """
                             }
                             ]
                         })
 
-        print(80*"=")
+        print("="*80)
         print(response["messages"][-1].content)
-        print(80*"=")
-
+        print()
+        print(response["messages"])
+        print()
 
 
 
