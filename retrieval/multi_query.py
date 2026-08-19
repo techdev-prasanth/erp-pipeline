@@ -13,7 +13,7 @@ Output Format:
 Present only the 3 queries as a numbered list without extra conversational fluff.
         """
 
-    model = create_agent(model="groq:llama-3.1-8b-instant",system_prompt=prompt)
+    model = create_agent(model="groq:openai/gpt-oss-120b",system_prompt=prompt)
     
     model_call = model.invoke({"messages":query})
     response = model_call["messages"][-1].content

@@ -14,7 +14,6 @@ from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
 from langchain.tools import tool
 from langchain_cohere import CohereRerank
-
 #
 from multi_query import query_generator
 
@@ -43,7 +42,11 @@ def hybrid_search(docs=final_doc,keyword_weight=0.4,vector_weight=0.6,query=None
     #vector search   uses dense
     vector_search = chroma_db().as_retriever(
         search_type="similarity",
-        search_kwargs={"k":3}
+        search_kwargs={"k":3,
+                       "filter":{
+            "source":"D:\\learnings\\ai_learning\\ai_projects\\erp-pipeline\\documents\\prasanth_Resume.pdf",
+                        
+                       }},
     )
 
     #bm25 keyword searhc uses spars
@@ -76,6 +79,7 @@ while True:
         re_ranker = CohereRerank(model="rerank-english-v3.0",top_n=10)
         ranked_docs = re_ranker.compress_documents(docs,query)
 
+
         context = "\\n\\n".join([ranked_doc.page_content for ranked_doc in ranked_docs])
         
      
@@ -105,10 +109,9 @@ User Query:
 
         print("="*80)
         print(response["messages"][-1].content)
-        print()
-        print(response["messages"])
-        print()
-
+        print(response)
+      
+    
 
 
 

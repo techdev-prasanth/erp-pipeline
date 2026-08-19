@@ -43,7 +43,6 @@ def evaluater():
         client=client
     )
 
-    # eval_embeddings = embedding_factory(model="gemini-embedding-001",provider="google")
     eval_embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
 
     sample_data = {
@@ -78,14 +77,6 @@ def evaluater():
     data_set = Dataset.from_dict(sample_data)
 
     run_config = RunConfig(max_retries=2,max_workers=1)
-
-    # metrics =[
-    #         ContextPrecision(llm=eval_llm), 
-    #         ContextRecall(llm=eval_llm), 
-    #         Faithfulness(llm=eval_llm), 
-    #         AnswerRelevancy(llm=eval_llm,embeddings=eval_embeddings),
-    #         ]
-
     metrics = [
         context_precision,
         context_recall,

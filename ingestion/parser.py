@@ -10,7 +10,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 
-DOCUMENT = "D:\\learnings\\ai_learning\\ai_projects\\erp-pipeline\\documents\\growthlabfinal.pdf"
+DOCUMENT = "D:\\learnings\\ai_learning\\ai_projects\\erp-pipeline\\documents\\prasanth_Resume.pdf"
 
 def documents(docs=DOCUMENT):
     loader = PyMuPDFLoader(docs)
