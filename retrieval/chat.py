@@ -8,7 +8,7 @@ sys.path.append(os.path.dirname(SCRIPT_DIR))
 from langchain.agents import create_agent
 from config import embeddings,chroma_db
 from dotenv import load_dotenv
-from ingestion.parser import documents , final_doc
+from ingestion.parser import load_documents , final_doc
 
 from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
@@ -16,6 +16,7 @@ from langchain.tools import tool
 from langchain_cohere import CohereRerank
 #
 from multi_query import query_generator
+from langgraph.checkpoint.memory import InMemorySaver 
 
 load_dotenv(override=True)
 
@@ -97,7 +98,11 @@ User Query:
 {query}
         """
 
-        chat_llm = create_agent(model="groq:openai/gpt-oss-120b",system_prompt=prompt)
+        config = {"configurable":{"thread_id":"user_1"}}
+                  
+        chat_llm = create_agent(model="groq:openai/gpt-oss-120b",
+                                system_prompt=prompt,
+                                checkpointer=InMemorySaver(config))
 
         response = chat_llm.invoke({
                             "messages":[{

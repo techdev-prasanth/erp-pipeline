@@ -10,9 +10,9 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 
-DOCUMENT = "D:\\learnings\\ai_learning\\ai_projects\\erp-pipeline\\documents\\prasanth_Resume.pdf"
+DOCUMENT = "D:\\learnings\\ai_learning\\ai_projects\\erp-pipeline\\documents\\growthlabfinal.pdf"
 
-def documents(docs=DOCUMENT):
+def load_documents(docs=DOCUMENT):
     loader = PyMuPDFLoader(docs)
 
     loaded_docs = loader.load()
@@ -25,7 +25,7 @@ def documents(docs=DOCUMENT):
 
 
 
-final_doc = documents()
+final_doc = load_documents()
 
 def add_to_db(): 
     from config import chroma_db

@@ -11,6 +11,3 @@ class WikiState(TypedDict):
 
 
 
-def wiki_agent(state: WikiState):
-    llm = create_agent(model="groq:llama-3.3-70b-versatile")
-    response = llm
